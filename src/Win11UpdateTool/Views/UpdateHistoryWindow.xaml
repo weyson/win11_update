@@ -1,0 +1,39 @@
+<Window x:Class="Win11UpdateTool.Views.UpdateHistoryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Height="500"
+        Width="800"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource SurfaceBrush}">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="HeaderText"
+                   Grid.Row="0"
+                   Margin="0,0,0,12"/>
+
+        <DataGrid Grid.Row="1"
+                  x:Name="HistoryGrid"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserAddRows="False"
+                  HeadersVisibility="Column">
+            <DataGrid.Columns>
+                <DataGridTextColumn x:Name="DateColumn" Binding="{Binding Date, StringFormat=yyyy-MM-dd HH:mm}" Width="140"/>
+                <DataGridTextColumn x:Name="TitleColumn" Binding="{Binding Title}" Width="*"/>
+                <DataGridTextColumn x:Name="KbColumn" Binding="{Binding KbArticleIds}" Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Button x:Name="CloseButton"
+                Grid.Row="2"
+                HorizontalAlignment="Right"
+                Margin="0,12,0,0"
+                Click="Close_Click"
+                MinWidth="80"/>
+    </Grid>
+</Window>

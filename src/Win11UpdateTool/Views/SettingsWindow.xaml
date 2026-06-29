@@ -1,0 +1,71 @@
+<Window x:Class="Win11UpdateTool.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Name="SettingsRoot"
+        Height="540"
+        Width="520"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{StaticResource SurfaceBrush}">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="HeaderText" Grid.Row="0" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,16"/>
+
+        <TextBlock x:Name="LanguageLabel" Grid.Row="1" Margin="0,0,0,4"/>
+        <ComboBox x:Name="LanguageComboBox"
+                  Grid.Row="2"
+                  DisplayMemberPath="DisplayName"
+                  SelectedValuePath="Code"
+                  Margin="0,0,0,12"/>
+
+        <CheckBox x:Name="IncludeDriversCheckBox"
+                  Grid.Row="3"
+                  Margin="0,0,0,12"/>
+
+        <CheckBox x:Name="ScanProductsCheckBox"
+                  Grid.Row="4"
+                  Margin="0,0,0,12"/>
+
+        <TextBlock x:Name="WsusLabel" Grid.Row="5" Margin="0,0,0,4"/>
+        <TextBox x:Name="WsusUrlTextBox"
+                 Grid.Row="6"
+                 Margin="0,0,0,12"/>
+
+        <TextBlock x:Name="LogDirLabel" Grid.Row="7" Margin="0,0,0,4"/>
+        <Grid Grid.Row="8" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="LogDirTextBox" Grid.Column="0" Margin="0,0,8,0"/>
+            <Button x:Name="BrowseButton" Grid.Column="1" Click="BrowseLogDir_Click" MinWidth="70"/>
+        </Grid>
+
+        <TextBlock x:Name="TimeoutLabel" Grid.Row="9" Margin="0,0,0,4"/>
+        <TextBox x:Name="TimeoutTextBox"
+                 Grid.Row="10"
+                 Width="80"
+                 HorizontalAlignment="Left"
+                 Margin="0,0,0,12"/>
+
+        <StackPanel Grid.Row="12" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="SaveButton" Click="Save_Click" IsDefault="True" MinWidth="90"/>
+            <Button x:Name="CancelButton" Click="Cancel_Click" IsCancel="True" MinWidth="90"/>
+        </StackPanel>
+    </Grid>
+</Window>
